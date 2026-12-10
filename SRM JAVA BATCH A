@@ -287,6 +287,146 @@ class Solution {
 }
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DAY 2
+----------
+LEETCODE 169
+-------------
+Majority element - 1
+---------------------
+optimal 
+--------
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        int count = 0;
+        int currentnum = 0;
+        for(int i = 0; i < nums.length; i++){
+            if(count == 0){
+                currentnum = nums[i];
+            }
+            if(nums[i] == currentnum){
+                count++;
+            }
+            else{
+                count--;
+            }
+        }
+        return currentnum;
+    }
+}
+
+ n / 2 approch , brute force
+-------------------------------
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n = nums.length;
+
+        for (int i = 0; i < n; i++) {
+
+            int count = 0;
+
+            for (int j = 0; j < n; j++) {
+
+                if (nums[i] == nums[j]) {
+                    count++;
+                }
+            }
+
+            if (count > n / 2) {
+                return nums[i];
+            }
+        }
+
+        return -1; 
+    }
+}
+
+
+we can get better approch by sorting and gettingt the middele element....
+majortity element will be in middele of the data...
+
+n = n / 2 [ after sorting ]
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+leetcode - 268
+---------------
+misssing numbers
+----------------
+
+optimla approch n*(n+1)/2
+--------------------------
+
+class Solution {
+    public int missingNumber(int[] nums) {
+      int sum = 0;
+      for(int i = 0; i < nums.length; i++){
+        sum = sum + nums[i];
+      }  
+      int org = sum;
+      int missing = nums.length  *(nums.length + 1)/2; 
+      int ans = missing - org;
+      return ans;
+    }
+}
+
+
+brute force
+-------------
+Brute 
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+
+        for(int i = 0; i <= n ; i++){
+            boolean found = false;
+            for(int j = 0; j < n; j++){
+                if(nums[j] == i){
+                    found = true;
+                    break;
+                }
+            }
+            if(!found){
+                return i;
+            }
+        }
+        return -1;
+    }
+}
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+leetcode - 42[hard]
+--------------------
+Traping Rain Water[two ponter approch] optimal 
+-----------------------------------------------
+class Solution {
+    public int trap(int[] height) {
+        int left = 0;
+        int right = height.length - 1;
+
+        int leftMax = 0;
+        int rightMax = 0;
+        int water = 0;
+
+        while (left < right) {
+            if (height[left] < height[right]) {
+                if (height[left] >= leftMax) {
+                    leftMax = height[left];
+                } else {
+                    water += leftMax - height[left];
+                }
+                left++;
+            } else {
+                if (height[right] >= rightMax) {
+                    rightMax = height[right];
+                } else {
+                    water += rightMax - height[right];
+                }
+                right--;
+            }
+        }
+
+        return water;
+    }
+}
 
 
 
