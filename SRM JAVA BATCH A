@@ -452,6 +452,62 @@ class Solution {
         return waterlogged;
     }
 }
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+LEET CODE 128
+--------------
+Question - 5
+Longest Consecutive sequence
+-----------------------------
+Brute 
+------
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int longest = 0;
+        for(int i = 0; i < nums.length; i++) {
+            int current = nums[i];
+            int length = 1;
 
+            while(true){
+                boolean found = false;
+                for(int j = 0; j < nums.length; j++){
+                    if(nums[j] == current + 1){
+                        found = true;
+                        break;
+                    }
+                }
+                if(found){
+                    current++;
+                    length++;
+                } else {
+                    break;
+                }
+            }
+            longest = Math.max(longest, length);
+        }
+        return longest;
+    }
+}
 
+Better
+--------
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        Arrays.sort(nums);
+        int length = 1;
+        int longest = 1;
 
+        for(int i = 1; i < nums.length; i++) {
+            if(nums[i] == nums[ i - 1]){
+                continue;
+            }
+            if(nums[i] == nums[i - 1] + 1){
+                length++;
+            } else {
+                length = 1;
+            }
+            longest = Math.max(length, longest);
+        }
+        return longest;
+    }
+}
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
