@@ -741,6 +741,1295 @@ public class Solution {
     }
 }
 
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Day 4
+---------
+
+Question - 1
+Remove Nth node from End of LL 
+Leetcode 19
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+
+        if(head == null || head.next == null){
+            return null;
+        }
+
+        ListNode dummy = new ListNode(-1);
+        dummy.next = head;
+        ListNode ptr1 = dummy;
+        ListNode ptr2 = dummy;
+
+        for(int i = 0; i < n; i++) {
+            ptr2 = ptr2.next;
+        }
+        while(ptr2.next != null){
+            ptr1 = ptr1.next;
+            ptr2 = ptr2.next;
+        }
+        ptr1.next = ptr1.next.next;
+        return dummy.next;
+    }
+}
+
+Question - 2
+Merge Two Sorted LL 
+Leetcode - 21
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode tempList = new ListNode(-1);
+        ListNode curr = tempList;
+
+        while(list1 != null && list2 != null) {
+            if(list1.val < list2.val) {
+                curr.next = list1;
+                list1 = list1.next;
+            } else {
+                curr.next = list2;
+                list2 = list2.next;
+            }
+            curr = curr.next;
+        }
+        if(list1 != null){
+            curr.next = list1;
+            list1 = list1.next;
+        }
+        if(list2 != null){
+            curr.next = list2;
+            list2 = list2.next;
+        }
+        return tempList.next;
+    }
+}
+
+Question - 3
+Reverse a LL II 
+Leetcode - 92
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+       ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode leftPrev = dummy;
+
+        ListNode curr = head;
+
+        for(int i = 0; i < left - 1; i++) {
+            curr = curr.next;
+            leftPrev = leftPrev.next;
+        }
+        ListNode subListHead = curr;
+
+        ListNode prev = null;
+        for(int i = 0; i < right - left + 1; i++) {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        leftPrev.next = prev;
+        subListHead.next = curr;
+        return dummy.next;
+    }
+}
+
+Question - 4
+Remove Duplicates from LL II 
+Leetcode 82
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        ListNode dummy = new ListNode(0);
+        ListNode prev = dummy;
+        dummy.next = head;
+
+        while(head != null) {
+            if(head.next != null && head.val == head.next.val){
+                while(head.next != null && head.val == head.next.val){
+                    head = head.next;
+                }
+                prev.next = head.next;
+            } else {
+                prev = prev.next;
+            }
+            head = head.next;
+        }
+        return dummy.next;
+    }
+}
+
+Question - 5
+Valid Paranthese 
+LeetCode 20 
+class Solution {
+    public boolean isValid(String s) {
+        Stack<Character> st = new Stack<>();
+
+        for (char c : s.toCharArray()) {
+            if (c == '(') {
+                st.push(')');
+            } else if (c == '[') {
+                st.push(']');
+            } else if (c == '{') {
+                st.push('}');
+            } else {
+                if (st.isEmpty() || st.pop() != c) {
+                    return false;
+                }
+            }
+        }
+        return st.isEmpty();
+    }
+}
+
+Question - 6 
+Next Greater Element 
+GFG
+class Solution {
+    public ArrayList<Integer> nextLargerElement(int[] arr) {
+        // code here
+        ArrayList<Integer> ans = new ArrayList<>();
+        int n = arr.length;
+        Stack<Integer> st = new Stack<>();
+        
+        for(int i = 0; i < n; i++){
+            ans.add(-1);
+        }
+        for(int i = n - 1; i >= 0; i--) {
+            while(!st.isEmpty() && st.peek() <= arr[i]){
+                st.pop();
+            }
+            if(!st.isEmpty()){
+                ans.set(i, st.peek());
+            }
+            st.push(arr[i]);
+        }
+        return ans;
+    }
+}
+
+Question - 7 
+Remove All adjacent Duplicates in String 
+Leetcode 1047
+class Solution {
+    public String removeDuplicates(String s) {
+        Stack<Character> st = new Stack<>();
+        for(char c : s.toCharArray()) {
+            if(!st.isEmpty() && st.peek() == c) {
+                st.pop();
+            } else {
+                st.push(c);
+            }
+        }
+        StringBuilder result = new StringBuilder();
+        while(!st.isEmpty()){
+            result.append(st.pop());
+        }
+        return result.reverse().toString();
+    }
+}
+
+Question - 8 
+Asteriod Collision 
+LeetCode 735
+class Solution {
+    public int[] asteroidCollision(int[] asteroids) {
+        int n = asteroids.length;
+        Stack<Integer> st = new Stack<>();
+
+        for (int i = 0; i < n; i++) {
+            if (asteroids[i] > 0 || st.isEmpty()) {
+                st.push(asteroids[i]);
+            } else {
+                while (!st.isEmpty() && st.peek() > 0 && st.peek() < Math.abs(asteroids[i])) {
+                    st.pop();
+                }
+                if (!st.isEmpty() && st.peek() == Math.abs(asteroids[i])) {
+                    st.pop();
+                } else {
+                    if (st.isEmpty() || st.peek() < 0) {
+                        st.push(asteroids[i]);
+                    }
+                }
+            }
+        }
+        int[] result = new int[st.size()];
+        for (int i = st.size() - 1; i >= 0; i--) {
+            result[i] = st.pop();
+        }
+        return result;
+    }
+}
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+DAy 5
+-------
+Question - 1 
+Evaluate Reverse Polish Notation 
+LeetCode 150 
+Long Code
+class Solution {
+    public int evalRPN(String[] tokens) {
+        Stack<Integer> st = new Stack<>();
+        for (String c : tokens) {
+            if (c.equals("+")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(first + second);
+            } else if (c.equals("*")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(first * second);
+            } else if (c.equals("-")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(second - first);
+            } else if (c.equals("/")) {
+                int first = st.pop();
+                int second = st.pop();
+                st.push(second / first);
+            } else {
+                st.push(Integer.parseInt(c));
+            }
+        }
+        return st.peek();
+    }
+}
+
+Short Code 
+class Solution {
+    public int evalRPN(String[] tokens) {
+        Stack<Integer> st = new Stack<>();
+        int first, second;
+        for (String c : tokens) {
+            if (c.equals("+")) {
+                st.push(st.pop() + st.pop());
+            } else if (c.equals("*")) {
+                st.push(st.pop() * st.pop());
+            } else if (c.equals("-")) {
+                first = st.pop();
+                second = st.pop();
+                st.push(second - first);
+            } else if (c.equals("/")) {
+                first = st.pop();
+                second = st.pop();
+                st.push(second / first);
+            } else {
+                st.push(Integer.parseInt(c));
+            }
+        }
+        return st.peek();
+    }
+}
+
+Question - 2
+Daily temperature
+LeetCode 739
+class Solution {
+    public int[] dailyTemperatures(int[] temperatures) {
+        int n = temperatures.length;
+        Stack<Integer> st = new Stack<>();
+        int[] ans = new int[n];
+
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.isEmpty() && temperatures[i] >= temperatures[st.peek()]) {
+                st.pop();
+            }
+            if (!st.isEmpty()) {
+                ans[i] = st.peek() - i;
+            }
+            st.push(i);
+        }
+        return ans;
+    }
+}
+
+Recursion 
+Question - 3
+Factorial of a Number 
+public class Main
+{
+    
+    static int factorial(int n) {
+        if(n == 0 || n == 1){
+            return 1;
+        }
+        return n * factorial(n - 1);
+    }    
+    
+	public static void main(String[] args) {
+		int n = 5;
+		System.out.println(factorial(n));
+	}
+}
+
+Question - 4
+Fibonnaci Series 
+Leetcode 509 
+class Solution {
+    public int fib(int n) {
+        if(n == 0) return 0;
+        if(n == 1 || n == 2) return 1;
+       return fib(n - 1) + fib(n - 2); 
+    }
+}
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+DAy 6
+------
+
+Question - 1
+Binary String without consecutive One's
+GFG
+class Solution {
+    int countStrings(int n) {
+        // code here
+        //if(n == 0) return 1;
+        if(n == 1) return 2;
+        if(n == 2) return 3;
+        
+        return countStrings(n - 1) + countStrings(n - 2);
+        
+    }
+}
+
+Question - 2
+Tiling Problem 
+Grid -- 4 X N and Tile size is 1 X 4 or 4 X 1 
+
+public class Main
+{
+    static int tiling(int n) {
+        if( n < 4) return 1;
+        if( n == 4 ) return 2;
+        
+        return tiling(n - 1) + tiling(n - 4);
+    }
+	public static void main(String[] args) {
+	    int n = 5;
+	    System.out.println(tiling(n));
+	    
+	}
+}
+
+Question - 3
+Nth- Tribonacci Number 
+Leetcode -- 1137
+
+class Solution {
+    public int tribonacci(int n) {
+        if(n == 0) return 0;
+        if( n == 1 || n == 2) return 1;
+
+        return tribonacci(n - 1) + tribonacci(n - 2) + tribonacci(n - 3);
+    }
+}
+
+Question - 4
+Friends Paring Problem 
+GFG
+class Solution {
+    public int countFriendsPairings(int n) {
+        // code here
+        if(n == 1) return 1;
+        if(n == 2) return 2;
+        
+        return countFriendsPairings(n - 1) + 
+                countFriendsPairings(n - 2) * ( n - 1);
+    }
+}
+
+
+Question - 5
+Min Cost Climbing Stairs 
+Leetcode 746
+class Solution {
+    public int minCostClimbingStairs(int[] cost) {
+        int n = cost.length;
+        return Math.min(minCost(cost, n - 1), minCost(cost, n - 2));
+    }
+    private int minCost(int[]cost, int n) {
+        // base condition 
+        if (n < 0) return 0;
+        if(n == 0 || n == 1) return cost[n];
+        // logic / choice diagram 
+        return cost[n] + Math.min(minCost(cost, n - 1) , minCost(cost, n - 2));
+    }
+}
+
+Question - 6 
+House Robber 
+LeetCode 198 
+class Solution {
+    public int rob(int[] nums) {
+        return robFrom(nums, 0);
+    }
+    public int robFrom(int[] nums, int index) {
+        // base condition 
+        if(index >= nums.length){
+            return 0;
+        }
+        // logic diagram 
+        int pick = nums[index] + robFrom(nums, index + 2);
+        int notpick = robFrom(nums, index + 1);
+
+        return Math.max(pick, notpick);
+    }
+}
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Day 7
+-------
+
+Question - 1
+Subset 
+LeetCode 78 
+class Solution {
+
+    public static void subsetFunc(int[] nums, List<List<Integer>> ans, int index, List<Integer> subList){
+        // adding the sublist into the ans list
+        ans.add(new ArrayList<>(subList));
+        for(int i = index; i < nums.length; i++) {
+            // adding the current data into the sublist
+            subList.add(nums[i]);
+            // calling a recursive call for the complete array 
+            subsetFunc(nums, ans, i + 1, subList);
+            // backtracking to check the notpick posibility means removing the last data
+            subList.remove(subList.size() - 1);
+        }
+    }
+
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> ans = new ArrayList<>();
+        subsetFunc(nums, ans, 0, new ArrayList<>());
+        return ans;
+    }
+}
+
+Question - 2
+Subset II
+Leetcode 90 
+class Solution {
+
+    public static void subsetFunc(int[] nums, List<List<Integer>> ans, int index, List<Integer> subList) {
+
+        ans.add(new ArrayList<>(subList));
+
+        for (int i = index; i < nums.length; i++) {
+
+            if(i > index && nums[i] == nums[i - 1]){
+                continue;
+            }
+
+            subList.add(nums[i]);
+
+            subsetFunc(nums, ans, i + 1, subList);
+
+            subList.remove(subList.size() - 1);
+
+        }
+    }
+
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(nums);
+        subsetFunc(nums, ans, 0, new ArrayList<>());
+        return ans;
+    }
+}
+
+Question - 3
+Coin Change
+LeetCode 322
+TLE approach recursion
+class Solution {
+
+    public static int minCoins(int[] coins, int amount) {
+        // base condition 
+        if(amount == 0) return 0;
+        if(amount < 0) return Integer.MAX_VALUE;
+        // choice diagram 
+        int minimum = Integer.MAX_VALUE;
+        for (int i = 0; i < coins.length; i++) {
+            int NumberOfRecursiveCall = minCoins(coins, amount - coins[i]);
+
+            if (NumberOfRecursiveCall != Integer.MAX_VALUE) {
+                minimum = Math.min(NumberOfRecursiveCall + 1, minimum);
+            }
+        }
+        return minimum;
+    }
+
+    public int coinChange(int[] coins, int amount) {
+            int NumberOfRecursiveCall = minCoins(coins, amount);
+            return (NumberOfRecursiveCall == Integer.MAX_VALUE) ? -1 : NumberOfRecursiveCall;
+    }
+}
+
+Question - 4
+Combination sum 
+LeetCode 39 
+class Solution {
+    public static void recursiveFunc(int[] candidates, int target, int index, List<List<Integer>> ans,
+            List<Integer> subList) {
+        // base condition 
+
+        if (target == 0) {
+            ans.add(new ArrayList<>(subList));
+            return;
+        }
+
+        if (index == candidates.length || target < 0) {
+            return;
+        }
+
+        // choice diagram 
+        // pick the first data u r standing on 
+        subList.add(candidates[index]);
+        // subtract it value from target and keep doing this thing
+        recursiveFunc(candidates, target - candidates[index], index, ans, subList);
+        // then backtrack to check other possibility
+        subList.remove(subList.size() - 1);
+        // move to the next index
+        recursiveFunc(candidates, target, index + 1, ans, subList);
+    }
+
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<List<Integer>> ans = new ArrayList<>();
+        recursiveFunc(candidates, target, 0, ans, new ArrayList<>());
+        return ans;
+    }
+}
+
+Question - 5 
+Rat in a Maze 
+Find if it reaches to the End or not (return True/False)
+public class Main
+{
+    public static boolean ratInMaze(int[][] maze, int n, int m, int row, int col) {
+        // blocked cells 
+        if(row >= n || col >= m || maze[row][col] == 1){
+            return false;
+        }
+        // base condition 
+        if(row == n - 1 && col == m - 1){
+            return true;
+        }
+        // moving right / down
+        return ratInMaze(maze, n, m, row, col + 1) || ratInMaze(maze, n, m, row + 1, col);
+    }
+    
+	public static void main(String[] args) {
+		int[][] maze = {
+		    {0,0,0,0},
+		    {0,1,0,0},
+		    {0,1,1,0},
+		    {0,0,0,1}
+		};
+		System.out.println(ratInMaze(maze, maze.length, maze[0].length, 0,0));
+	}
+}
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+DAY 8
+------
+
+Question - 1
+PreOrder Traversal
+LeetCode 144
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+
+    public static void traversal(TreeNode root, List<Integer> ans){
+        // base condition 
+        if(root == null){
+            return;
+        }
+        // logic 
+        ans.add(root.val);
+        traversal(root.left, ans);
+        traversal(root.right, ans);
+    }
+
+    public List<Integer> preorderTraversal(TreeNode root) {
+    List<Integer> ans = new ArrayList<>();
+    traversal(root, ans);
+    return ans;    
+    }
+}
+
+Question - 2 
+Inorder Traversal 
+Leetcode - 94
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+
+    public static void traversal(TreeNode root, List<Integer> ans){
+        // base condition 
+        if(root == null){
+            return;
+        }
+        // logic 
+        traversal(root.left, ans);
+        ans.add(root.val);
+        traversal(root.right, ans);
+    }
+
+    public List<Integer> inorderTraversal(TreeNode root) {
+    List<Integer> ans = new ArrayList<>();
+    traversal(root, ans);
+    return ans;    
+    }
+}
+
+Question - 3
+PostOrder Traversal 
+Leetcode 145 
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+
+    public static void traversal(TreeNode root, List<Integer> ans){
+        // base condition 
+        if(root == null){
+            return;
+        }
+        // logic 
+        traversal(root.left, ans);
+        traversal(root.right, ans);
+        ans.add(root.val);
+
+    }
+
+    public List<Integer> postorderTraversal(TreeNode root) {
+    List<Integer> ans = new ArrayList<>();
+    traversal(root, ans);
+    return ans;   
+    }
+}
+
+Question - 4
+Maximum Depth of Binary Tree
+Leetcode - 104
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public int maxDepth(TreeNode root) {
+        // base condition 
+        if(root == null){
+            return 0;
+        }
+        // logic 
+        int left = maxDepth(root.left);
+        int right = maxDepth(root.right);
+        return Math.max(left, right ) + 1;
+    }
+}
+
+Question - 5
+Same Tree
+Leetcode 100 
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+        // base condition 
+        if(p == null && q == null){
+            return true;
+        }
+        if(p == null || q == null){
+            return false;
+        }
+        // logic 
+        if(p.val != q.val){
+            return false;
+        }
+        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
+    }
+}
+
+Question - 6 
+Symmetric Tree
+Leetcode - 101 
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+
+    public static boolean traversal(TreeNode left, TreeNode right) {
+        if(left == null && right == null){
+            return true;
+        }    
+        if(left == null || right == null){
+            return false;
+        }
+        if(left.val != right.val) {
+            return false;
+        }
+        return traversal(left.left, right.right) && traversal(left.right, right.left);
+    }
+
+    public boolean isSymmetric(TreeNode root) {
+        return traversal(root.left, root.right);
+
+    }
+}
+
+Question - 7
+Balanced binary Tree
+Leetcode 110 
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+
+    public static int traversal(TreeNode root) {
+        // base condition 
+        if (root == null) {
+            return 0;
+        }
+        // logic 
+        int leftHeight = traversal(root.left);
+        if (leftHeight == -1) {
+            return -1;
+        }
+        int rightHeight = traversal(root.right);
+        if (rightHeight == -1) {
+            return -1;
+        }
+        if (Math.abs(leftHeight - rightHeight) > 1) {
+            return -1;
+        }
+
+        return Math.max(leftHeight, rightHeight) + 1;
+    }
+
+    public boolean isBalanced(TreeNode root) {
+        return traversal(root) != -1;
+    }
+}
+
+Question - 8 
+Diameter of a Binary tree
+LeetCode 543
+Brute
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+
+    public static int traversal(TreeNode root){
+        // base condition 
+        if(root == null){
+            return 0;
+        }
+        // logic 
+        int leftHeight = traversal(root.left);
+        int rightHeight = traversal(root.right);
+
+        int max = Math.max(leftHeight, rightHeight) + 1;
+        return max;
+    }
+
+    public int diameterOfBinaryTree(TreeNode root) {
+        if(root == null){
+            return 0;
+        }
+        int dia1 = diameterOfBinaryTree(root.left);
+        int dia2 = diameterOfBinaryTree(root.right);
+        int dia3 = traversal(root.left) + traversal(root.right);
+        return Math.max(dia3, Math.max(dia1, dia2));
+    }
+}
+
+Optimal 
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+
+    int maxDiameter = 0;
+
+    public int traversal(TreeNode root) {
+        // base condition 
+        if (root == null) {
+            return 0;
+        }
+        // logic 
+        int leftHeight = traversal(root.left);
+        int rightHeight = traversal(root.right);
+        maxDiameter = Math.max(maxDiameter, leftHeight + rightHeight);
+        return Math.max(leftHeight, rightHeight) + 1;
+    }
+
+    public int diameterOfBinaryTree(TreeNode root) {
+        traversal(root);
+        return maxDiameter;
+    }
+}
+
+Question - 9 
+Path Sum 
+LeetCode 112
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public boolean hasPathSum(TreeNode root, int targetSum) {
+        // base condition 
+        if (root == null) {
+            return false;
+        }
+
+        if (root.left == null && root.right == null) {
+            return targetSum - root.val == 0;
+        }
+        // logic 
+        targetSum = targetSum - root.val;
+        return hasPathSum(root.left, targetSum) || hasPathSum(root.right, targetSum);
+    }
+}
+
+Question - 10 
+DFS of Graph 
+class Solution {
+
+  public static void traversal(int node, ArrayList<ArrayList<Integer>> adj,
+                               boolean[] visited, ArrayList<Integer> ans) {
+
+    visited[node] = true;
+    ans.add(node);
+
+    for (int it : adj.get(node)) {
+      if (!visited[it]) {
+        traversal(it, adj, visited, ans);
+      }
+    }
+  }
+
+  public ArrayList<Integer> dfs(ArrayList<ArrayList<Integer>> adj) {
+    // code here
+    int n = adj.size();
+    boolean[] visited = new boolean[n];
+    ArrayList<Integer> ans = new ArrayList<>();
+    traversal(0, adj, visited, ans);
+    return ans;
+  }
+}
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+DAY 9
+------
+
+Question - 1
+BFS of a Graph 
+GFG 
+class Solution {
+    public ArrayList<Integer> bfs(ArrayList<ArrayList<Integer>> adj) {
+        // code here
+        int n = adj.size();
+        ArrayList<Integer> ans = new ArrayList<>();
+        boolean[] visited = new boolean[n];
+        Queue<Integer> q = new LinkedList<>();
+        
+        q.add(0);
+        visited[0] = true;
+        
+        while(!q.isEmpty()) {
+            int node = q.poll();
+            ans.add(node);
+            
+            for(int adjacentNode : adj.get(node)) {
+                if(!visited[adjacentNode]){
+                    visited[adjacentNode] = true;
+                    q.add(adjacentNode);
+                }
+            }
+        }
+        return ans;
+    }
+}
+
+Question - 2
+Number of Provinces 
+LeetCode - 547 
+Simple Approach in 2D array 
+class Solution {
+
+    public static void dfs(int[][] isConnected, boolean[] visited, int index) {
+        visited[index] = true;
+        for(int i = 0; i < isConnected.length; i++) {
+            if(isConnected[index][i] == 1 && !visited[i]){
+                dfs(isConnected, visited, i);
+            }
+        }
+    }
+
+    public int findCircleNum(int[][] isConnected) {
+        int V = isConnected.length;
+        boolean[] visited = new boolean[V];
+        int count = 0;
+
+        for(int i = 0; i < V; i++) {
+            if(!visited[i]){
+                count++;
+                dfs(isConnected, visited, i);
+            }
+        }
+        return count;
+    }
+}
+
+Converting Graph in adjacency list
+class Solution {
+
+    public static void dfs(List<Integer>[] adj, boolean[] visited, int index) {
+        visited[index] = true;
+        for (int adjacentNode : adj[index]) {
+            if (!visited[adjacentNode]) {
+                dfs(adj, visited, adjacentNode);
+            }
+        }
+    }
+
+    public int findCircleNum(int[][] isConnected) {
+        int V = isConnected.length;
+        List<Integer>[] adj = new ArrayList[V];
+
+        for (int i = 0; i < V; i++) {
+            adj[i] = new ArrayList<>();
+        }
+        // convert the matrix in list   
+        for (int i = 0; i < V; i++) {
+            for (int j = 0; j < V; j++) {
+                if (isConnected[i][j] == 1 && i != j) {
+                    adj[i].add(j);
+                }
+            }
+        }
+        boolean[] visited = new boolean[V];
+        int count = 0;
+        for (int i = 0; i < V; i++) {
+            if (!visited[i]) {
+                count++;
+                dfs(adj, visited, i);
+            }
+        }
+
+        return count;
+    }
+}
+
+Question - 3
+Number of Islands 
+LeetCode - 200 
+class Solution {
+
+    private int rows, cols;
+
+    public void dfs(char[][] grid, int i, int j) {
+        // base condition 
+        if(i < 0 || j < 0 || i >= rows || j >= cols || grid[i][j] != '1'){
+            return;
+        }
+        // logic 
+        grid[i][j] = '*';
+        dfs(grid, i - 1, j);
+        dfs(grid, i + 1, j);
+        dfs(grid, i, j - 1);
+        dfs(grid, i, j + 1);
+    }
+
+    public int numIslands(char[][] grid) {
+        rows = grid.length;
+        cols = grid[0].length;
+
+        int islands = 0;
+        for(int i = 0; i < rows; i++) {
+            for(int j = 0; j < cols; j++) {
+                if(grid[i][j] == '1'){
+                    dfs(grid, i, j);
+                    islands++;
+                }
+            }
+        } 
+        return islands;
+    }
+}
+
+Question - 4
+Detect cycle in an undirected graph 
+DFS
+import java.util.*;
+
+class Solution {
+
+    public boolean dfs(int node, int parent, int[] visited,
+                       ArrayList<ArrayList<Integer>> adj) {
+
+        visited[node] = 1;
+
+        for (int adjacentNode : adj.get(node)) {
+
+            if (visited[adjacentNode] == 0) {
+
+                if (dfs(adjacentNode, node, visited, adj))
+                    return true;
+
+            } else if (adjacentNode != parent) {
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean isCycle(ArrayList<ArrayList<Integer>> adj) {
+
+        int V = adj.size();
+
+        int[] visited = new int[V];
+
+        for (int i = 0; i < V; i++) {
+
+            if (visited[i] == 0) {
+
+                if (dfs(i, -1, visited, adj))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+BFS 
+class Solution {
+    
+    public boolean check(int src, int V, ArrayList<ArrayList<Integer>> adj, boolean[] visited) {
+        Queue<int[]> q = new LinkedList<>();
+        visited[src] = true;
+        q.add(new int[]{src, -1});
+        
+        while(!q.isEmpty()) {
+            int[] pair = q.poll();
+            int node = pair[0];
+            int parent = pair[1];
+        
+        for(int adjacentNode : adj.get(node)) {
+            if(!visited[adjacentNode]) {
+                visited[adjacentNode] = true;
+                q.add(new int[]{adjacentNode, node});
+            } else if (adjacentNode != parent) {
+                return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean isCycle(int V, int[][] edges) {
+        // Code here
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+        for(int i = 0; i < V; i++) {
+            adj.add(new ArrayList<>());
+        }
+        for(int[] e : edges) {
+            adj.get(e[0]).add(e[1]);
+            adj.get(e[1]).add(e[0]);
+        }
+        boolean[] visited = new boolean[V];
+        for(int i = 0; i < V; i++) {
+            if(!visited[i]) {
+                if(check(i, V, adj, visited))
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+
 
 
